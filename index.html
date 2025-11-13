@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Service Order History</title>
+  <script
+    id="sap-ui-bootstrap"
+    src="https://sdk.openui5.org/resources/sap-ui-core.js"
+    data-sap-ui-theme="sap_horizon"
+    data-sap-ui-libs="sap.m"
+    data-sap-ui-async="true"
+    data-sap-ui-compatVersion="edge"
+  ></script>
+</head>
+<body class="sapUiBody" id="content">
+  <script>
+    sap.ui.getCore().attachInit(function () {
+      const serviceOrders = [
+        {
+          id: "904161",
+          type: "USRV",
+          status: "CRTD MANC NMAT PRC",
+          sysStatus: "PEND",
+          priority: "C",
+          startDate: "11/12/2025",
+          startTime: "08:00",
+          endDate: "11/12/2025",
+          endTime: "12:00",
+          description: "Outage Reported"
+        },
+        {
+          id: "904160",
+          type: "USRV",
+          status: "CRTD MANC NMAT PRC",
+          sysStatus: "PEND",
+          priority: "2",
+          startDate: "09/12/2025",
+          startTime: "10:30",
+          endDate: "09/12/2025",
+          endTime: "13:00",
+          description: "Meter Glass Broken"
+        },
+        {
+          id: "904159",
+          type: "USRV",
+          status: "REL  NMAT PRC",
+          sysStatus: "REL",
+          priority: "3",
+          startDate: "03/24/2025",
+          startTime: "09:00",
+          endDate: "03/24/2025",
+          endTime: "11:45",
+          description: "Meter Inspection Order"
+        }
+      ];
+
+      const list = new sap.m.List({
+        headerText: "Service Orders"
+      });
+
+      serviceOrders.forEach(order => {
+        list.addItem(new sap.m.StandardListItem({
+          title: `${order.id} - ${order.description}`,
+          description: `Type: ${order.type} | Status: ${order.status} | Priority: ${order.priority}`,
+          info: `${order.startDate} ${order.startTime} → ${order.endDate} ${order.endTime}`,
+          infoState: order.sysStatus === "PEND" ? "Warning" : "Success"
+        }));
+      });
+
+      const page = new sap.m.Page({
+        title: "Service Order History",
+        content: [list],
+        id: "mainPage"
+      });
+
+      const app = new sap.m.App({ initialPage: "mainPage" });
+      app.addPage(page);
+      app.placeAt("content");
+    });
+  </script>
+</body>
+</html>
